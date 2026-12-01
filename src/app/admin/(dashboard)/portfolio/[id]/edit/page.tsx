@@ -30,6 +30,7 @@ export default async function EditPortfolioItemPage({
         duration: item.duration,
         teamSize: item.teamSize,
         tags: item.tags.join(", "),
+        category: item.category,
         overview: item.overview,
         caseStudyDetailJson: item.caseStudyDetail
           ? JSON.stringify(item.caseStudyDetail, null, 2)

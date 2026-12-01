@@ -5,6 +5,7 @@ import type { PortfolioCardData } from "@/components/sections/home/HomeOurWork";
 import type { TestimonialData } from "@/components/sections/home/HomeTestimonial";
 import type { ClientLogoItem } from "@/components/sections/home/TrustedByClients";
 import type { PortfolioGridItem } from "@/components/sections/portfolio/PortfolioGrid";
+import { isPortfolioCategory } from "@/lib/portfolio-categories";
 
 /**
  * Every function here returns `undefined` when the database is unreachable
@@ -65,8 +66,9 @@ export async function getHomeServices(): Promise<ServiceBlockData[] | undefined>
 export async function getHomePortfolioItems(): Promise<PortfolioCardData[] | undefined> {
   try {
     const items = await prisma.portfolioItem.findMany({
+      where: { published: true },
       orderBy: { order: "asc" },
-      take: 3,
+      take: 9,
     });
     if (items.length === 0) return undefined;
     return items.map((item) => ({
@@ -85,7 +87,10 @@ export async function getHomePortfolioItems(): Promise<PortfolioCardData[] | und
 
 export async function getPortfolioGridItems(): Promise<PortfolioGridItem[] | undefined> {
   try {
-    const items = await prisma.portfolioItem.findMany({ orderBy: { order: "asc" } });
+    const items = await prisma.portfolioItem.findMany({
+      where: { published: true },
+      orderBy: { order: "asc" },
+    });
     if (items.length === 0) return undefined;
     return items.map((item) => ({
       id: item.id,
@@ -95,6 +100,7 @@ export async function getPortfolioGridItems(): Promise<PortfolioGridItem[] | und
       summary: item.summary,
       coverImage: item.coverImage || null,
       tags: item.tags,
+      category: isPortfolioCategory(item.category) ? item.category : null,
     }));
   } catch {
     return undefined;

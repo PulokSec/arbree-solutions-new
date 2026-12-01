@@ -17,6 +17,7 @@ export function CaseStudyOverview({
           <p className="whitespace-pre-line text-sm leading-7 sm:text-base sm:leading-8 text-body">{overview}</p>
         </div>
 
+        {stats.length > 0 && (
         <div className="flex w-full max-w-[551px] flex-col items-center gap-3 rounded-3xl bg-[#f8f8f8] p-6">
           {stats.map((stat, i) => (
             <div key={stat.label} className="flex w-full flex-col items-center gap-3">
@@ -28,6 +29,7 @@ export function CaseStudyOverview({
             </div>
           ))}
         </div>
+        )}
       </div>
     </section>
   );

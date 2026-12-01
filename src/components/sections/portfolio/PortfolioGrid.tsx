@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import type { PortfolioCategory } from "@/lib/portfolio-categories";
+import { ProjectCover } from "./ProjectCover";
 
 export type PortfolioGridItem = {
   id: string;
@@ -9,9 +11,10 @@ export type PortfolioGridItem = {
   summary: string;
   coverImage: string | null;
   tags: string[];
+  category?: PortfolioCategory | null;
 };
 
-function countryCodeToFlagEmoji(countryCode: string) {
+export function countryCodeToFlagEmoji(countryCode: string) {
   if (!/^[A-Za-z]{2}$/.test(countryCode)) return "🏳️";
   const codePoints = [...countryCode.toUpperCase()].map(
     (char) => 127397 + char.charCodeAt(0),
@@ -29,6 +32,7 @@ export const FALLBACK_PORTFOLIO_GRID: PortfolioGridItem[] = [
       "A comprehensive customer relationship management system built for large enterprises with advanced analytics and automation features.",
     coverImage: null,
     tags: ["Python", "Django", "PostgreSQL"],
+    category: "software",
   },
   {
     id: "2",
@@ -39,6 +43,7 @@ export const FALLBACK_PORTFOLIO_GRID: PortfolioGridItem[] = [
       "A comprehensive customer relationship management system built for large enterprises with advanced analytics and automation features.",
     coverImage: null,
     tags: ["Java", "Spring Boot", "MySQL"],
+    category: "software",
   },
   {
     id: "3",
@@ -49,6 +54,7 @@ export const FALLBACK_PORTFOLIO_GRID: PortfolioGridItem[] = [
       "A comprehensive fitness app with workout plans, nutrition tracking, and social features to keep users motivated.",
     coverImage: null,
     tags: ["React Native", "Firebase", "Node.js"],
+    category: "mobile",
   },
   {
     id: "4",
@@ -59,6 +65,7 @@ export const FALLBACK_PORTFOLIO_GRID: PortfolioGridItem[] = [
       "Feature-rich shopping app with secure payments, real-time order tracking, and personalized recommendations.",
     coverImage: null,
     tags: ["Flutter", "Dart", "Stripe API"],
+    category: "mobile",
   },
   {
     id: "5",
@@ -69,6 +76,7 @@ export const FALLBACK_PORTFOLIO_GRID: PortfolioGridItem[] = [
       "Modern, responsive corporate website with content management system and integrated analytics dashboard.",
     coverImage: null,
     tags: ["React", "WordPress", "PHP"],
+    category: "website",
   },
   {
     id: "6",
@@ -79,12 +87,18 @@ export const FALLBACK_PORTFOLIO_GRID: PortfolioGridItem[] = [
       "Interactive learning platform with video courses, quizzes, and progress tracking for students and educators.",
     coverImage: null,
     tags: ["Vue.js", "Laravel", "MongoDB"],
+    category: "website",
   },
 ];
 
 export function PortfolioGrid({ items = FALLBACK_PORTFOLIO_GRID }: { items?: PortfolioGridItem[] }) {
   return (
     <section className="bg-white px-5 py-8 sm:px-[30px] sm:py-10 lg:px-[60px] lg:py-5">
+      {items.length === 0 && (
+        <p className="mx-auto max-w-[1320px] py-16 text-center text-base text-body">
+          No projects in this category yet.
+        </p>
+      )}
       <div className="mx-auto grid max-w-[1320px] grid-cols-1 gap-6 sm:gap-8 sm:grid-cols-2">
         {items.map((item) => (
           <div
@@ -92,14 +106,7 @@ export function PortfolioGrid({ items = FALLBACK_PORTFOLIO_GRID }: { items?: Por
             className="flex h-full flex-col items-center gap-5 rounded-[20px] border border-ink/10 bg-white p-5 shadow-[34.854px_29.626px_48.34px_rgba(6,186,181,0.05)] transition-transform duration-300 hover:-translate-y-2"
           >
             <div className="aspect-square w-full overflow-hidden rounded-[20px] bg-primary-soft sm:aspect-[604/345]">
-              {item.coverImage ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={item.coverImage} alt={item.title} className="size-full object-cover" />
-              ) : (
-                <div className="flex size-full items-center justify-center text-sm text-primary/60">
-                  Add a cover image via the admin dashboard
-                </div>
-              )}
+              <ProjectCover src={item.coverImage} title={item.title} />
             </div>
 
             <div className="flex w-full flex-col items-start gap-6">

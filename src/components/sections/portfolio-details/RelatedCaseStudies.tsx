@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import type { PortfolioGridItem } from "@/components/sections/portfolio/PortfolioGrid";
+import { ProjectCover } from "@/components/sections/portfolio/ProjectCover";
 
 function countryCodeToFlagEmoji(countryCode: string) {
   if (!/^[A-Za-z]{2}$/.test(countryCode)) return "🏳️";
@@ -25,18 +26,7 @@ export function RelatedCaseStudies({ items }: { items: PortfolioGridItem[] }) {
               className="flex flex-col items-start gap-6 rounded-[20px] border border-ink/10 bg-white p-5"
             >
               <div className="aspect-[380/255] w-full overflow-hidden rounded-2xl bg-primary-soft">
-                {item.coverImage ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    src={item.coverImage}
-                    alt={item.title}
-                    className="size-full object-cover"
-                  />
-                ) : (
-                  <div className="flex size-full items-center justify-center text-xs text-primary/60">
-                    No cover image yet
-                  </div>
-                )}
+                <ProjectCover src={item.coverImage} title={item.title} />
               </div>
               <div className="flex w-full flex-col items-start gap-3">
                 <div className="flex w-full items-start justify-between gap-2">

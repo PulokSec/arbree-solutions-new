@@ -98,7 +98,7 @@ export function OurProcessSteps({
   const steps = DEFAULT_STEPS;
 
   return (
-    <section className="bg-white px-[30px] py-12 sm:py-16 lg:p-[60px]">
+    <section id="process" className="scroll-mt-28 bg-white px-[30px] py-12 sm:py-16 lg:p-[60px]">
       <div className="mx-auto flex max-w-[1320px] flex-col items-center gap-14">
         <div className="flex flex-col items-center gap-4 text-center">
           <h2 className="text-[40px] font-semibold text-ink sm:text-[48px]">

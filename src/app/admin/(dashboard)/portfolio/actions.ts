@@ -17,6 +17,7 @@ const portfolioSchema = z.object({
   duration: z.string().optional(),
   teamSize: z.string().optional(),
   tags: z.string().optional(),
+  category: z.enum(["ui-ux", "website", "mobile", "software"]).optional(),
   overview: z.string().optional(),
   caseStudyDetailJson: z.string().optional(),
 });
@@ -33,6 +34,7 @@ export async function createPortfolioItem(formData: FormData) {
     duration: formData.get("duration") || undefined,
     teamSize: formData.get("teamSize") || undefined,
     tags: formData.get("tags") || undefined,
+    category: formData.get("category") || undefined,
     overview: formData.get("overview") || undefined,
     caseStudyDetailJson: formData.get("caseStudyDetailJson") || undefined,
   });
@@ -69,6 +71,7 @@ export async function createPortfolioItem(formData: FormData) {
       duration: parsed.duration,
       teamSize: parsed.teamSize,
       tags,
+      category: parsed.category ?? null,
       overview: parsed.overview,
       caseStudyDetail,
       ...readSeoFields(formData),
@@ -93,6 +96,7 @@ export async function updatePortfolioItem(id: string, formData: FormData) {
     duration: formData.get("duration") || undefined,
     teamSize: formData.get("teamSize") || undefined,
     tags: formData.get("tags") || undefined,
+    category: formData.get("category") || undefined,
     overview: formData.get("overview") || undefined,
     caseStudyDetailJson: formData.get("caseStudyDetailJson") || undefined,
   });
@@ -130,6 +134,7 @@ export async function updatePortfolioItem(id: string, formData: FormData) {
       duration: parsed.duration,
       teamSize: parsed.teamSize,
       tags,
+      category: parsed.category ?? null,
       overview: parsed.overview,
       caseStudyDetail,
       ...readSeoFields(formData),

@@ -8,6 +8,7 @@ import { TeamAugmentationHighlight } from "@/components/sections/services/TeamAu
 import { OurProcessSteps } from "@/components/sections/services/OurProcessSteps";
 import { CtaBanner } from "@/components/sections/shared/CtaBanner";
 import { DEFAULT_SERVICE_DETAILS } from "@/lib/page-defaults";
+import { slugify } from "@/lib/slugify";
 import { getServicesPageContent } from "@/lib/page-content";
 import { buildMetadata, getSeoSettings } from "@/lib/seo";
 
@@ -23,9 +24,14 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function ServicesPage() {
   const content = await getServicesPageContent();
-  const serviceDetails = content?.serviceDetails?.length
-    ? content.serviceDetails
-    : DEFAULT_SERVICE_DETAILS;
+  // Every service in "What We Do Best" links to a detail section here, so any built-in section the
+  // stored content doesn't cover (matched by title) is appended rather than leaving a dead link.
+  const stored = content?.serviceDetails ?? [];
+  const storedSlugs = new Set(stored.map((d) => slugify(d.title)));
+  const serviceDetails = [
+    ...stored,
+    ...DEFAULT_SERVICE_DETAILS.filter((d) => !storedSlugs.has(slugify(d.title))),
+  ];
 
   return (
     <>

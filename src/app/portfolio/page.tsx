@@ -1,7 +1,6 @@
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { PortfolioFilterTabs } from "@/components/sections/portfolio/PortfolioFilterTabs";
-import { PortfolioGrid } from "@/components/sections/portfolio/PortfolioGrid";
 import { PortfolioHero } from "@/components/sections/portfolio/PortfolioHero";
 import { WhyTrustArbree } from "@/components/sections/portfolio/WhyTrustArbree";
 import { CtaBanner } from "@/components/sections/shared/CtaBanner";
@@ -27,8 +26,7 @@ export default async function PortfolioPage() {
       <Header activePath="/portfolio" />
       <main className="flex-1">
         <PortfolioHero heading={seo?.heading ?? undefined} />
-        <PortfolioFilterTabs />
-        <PortfolioGrid items={items} />
+        <PortfolioFilterTabs items={items} />
         <WhyTrustArbree />
         <CtaBanner />
       </main>
