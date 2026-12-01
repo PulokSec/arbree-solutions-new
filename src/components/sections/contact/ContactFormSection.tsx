@@ -3,17 +3,13 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { z } from "zod";
 import { ArrowRight } from "lucide-react";
-
-const contactSchema = z.object({
-  name: z.string().min(1, "Please enter your name"),
-  email: z.string().email("Enter a valid email"),
-  phone: z.string().optional(),
-  message: z.string().min(10, "Tell us a little more about the project"),
-});
-
-type ContactFormValues = z.infer<typeof contactSchema>;
+import {
+  CONTACT_LIMITS,
+  contactSchema,
+  type ContactFormInput,
+  type ContactFormValues,
+} from "@/lib/contact-schema";
 
 const HERO_IMAGE = "/images/contact/hero.jpg";
 
@@ -24,7 +20,7 @@ export function ContactFormSection() {
     handleSubmit,
     reset,
     formState: { errors },
-  } = useForm<ContactFormValues>({ resolver: zodResolver(contactSchema) });
+  } = useForm<ContactFormInput, unknown, ContactFormValues>({ resolver: zodResolver(contactSchema) });
 
   async function onSubmit(values: ContactFormValues) {
     setStatus("submitting");
@@ -73,6 +69,7 @@ export function ContactFormSection() {
                   <input
                     {...register("name")}
                     type="text"
+                    maxLength={CONTACT_LIMITS.name}
                     placeholder="Your name"
                     className="w-full rounded-[58px] border border-[#d5d7da] bg-white px-4 py-3 text-base text-ink shadow-[0px_1px_2px_0px_rgba(10,13,18,0.05)] outline-none focus:border-primary"
                   />
@@ -82,6 +79,7 @@ export function ContactFormSection() {
                   <input
                     {...register("email")}
                     type="email"
+                    maxLength={CONTACT_LIMITS.email}
                     placeholder="you@company.com"
                     className="w-full rounded-[58px] border border-[#d5d7da] bg-white px-4 py-3 text-base text-ink shadow-[0px_1px_2px_0px_rgba(10,13,18,0.05)] outline-none focus:border-primary"
                   />
@@ -91,6 +89,8 @@ export function ContactFormSection() {
                   <input
                     {...register("phone")}
                     type="tel"
+                    inputMode="tel"
+                    maxLength={CONTACT_LIMITS.phone}
                     placeholder="+1 (555) 000-0000"
                     className="w-full rounded-[58px] border border-[#d5d7da] bg-white px-4 py-3 text-base text-ink shadow-[0px_1px_2px_0px_rgba(10,13,18,0.05)] outline-none focus:border-primary"
                   />
@@ -100,6 +100,7 @@ export function ContactFormSection() {
                   <textarea
                     {...register("message")}
                     rows={4}
+                    maxLength={CONTACT_LIMITS.message}
                     placeholder="Tell us a little about the project..."
                     className="w-full resize-none rounded-2xl border border-[#d5d7da] bg-white px-3.5 py-2.5 text-base text-ink shadow-[0px_1px_2px_0px_rgba(10,13,18,0.05)] outline-none focus:border-primary"
                   />

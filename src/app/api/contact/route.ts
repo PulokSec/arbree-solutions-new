@@ -1,13 +1,6 @@
 import { NextResponse } from "next/server";
-import { z } from "zod";
 import { prisma } from "@/lib/prisma";
-
-const contactSchema = z.object({
-  name: z.string().min(1),
-  email: z.string().email(),
-  phone: z.string().optional(),
-  message: z.string().min(10),
-});
+import { contactSchema } from "@/lib/contact-schema";
 
 export async function POST(request: Request) {
   const body = await request.json().catch(() => null);

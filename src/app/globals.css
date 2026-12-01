@@ -278,3 +278,13 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .hero-gradient-bg { animation: none; }
 }
+
+/* Home testimonial carousel: fade/slide each quote in when it changes. */
+@keyframes testimonial-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.testimonial-slide { animation: testimonial-in 0.5s ease-out both; }
+@media (prefers-reduced-motion: reduce) {
+  .testimonial-slide { animation: none; }
+}

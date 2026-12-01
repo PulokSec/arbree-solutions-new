@@ -5,16 +5,6 @@ export type ClientLogoItem = {
   url?: string | null;
 };
 
-// Falls back to placeholder wordmarks until real client logos are seeded
-// into the ClientLogo table via the admin dashboard.
-const FALLBACK_LOGOS: ClientLogoItem[] = [
-  { id: "1", name: "Client A", logo: "" },
-  { id: "2", name: "Client B", logo: "" },
-  { id: "3", name: "Client C", logo: "" },
-  { id: "4", name: "Client D", logo: "" },
-  { id: "5", name: "Client E", logo: "" },
-  { id: "6", name: "Client F", logo: "" },
-];
 
 function LogoItem({ client }: { client: ClientLogoItem }) {
   return client.logo ? (
@@ -31,7 +21,10 @@ function LogoItem({ client }: { client: ClientLogoItem }) {
   );
 }
 
-export function TrustedByClients({ logos = FALLBACK_LOGOS }: { logos?: ClientLogoItem[] }) {
+export function TrustedByClients({ logos = [] }: { logos?: ClientLogoItem[] }) {
+  // Only real clients are shown: the strip stays hidden until logos are added in Admin → Clients.
+  if (logos.length === 0) return null;
+
   // Duplicate the set once so the marquee can loop seamlessly at -50%.
   const trackLogos = [...logos, ...logos];
 

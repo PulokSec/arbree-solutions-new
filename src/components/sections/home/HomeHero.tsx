@@ -70,13 +70,13 @@ export function HomeHero({
 
           <div className="flex flex-wrap items-center gap-[18px]">
             <Link
-              href={hero.primaryHref ?? "/services#tech-solution"}
+              href={hero.primaryHref ?? "#tech-solution"}
               className="flex h-12 sm:h-[60px] items-center justify-center rounded-[60px] bg-primary px-[50px] text-base font-medium text-white transition-opacity hover:opacity-90"
             >
               {hero.primaryLabel ?? "Tech Solution"}
             </Link>
             <Link
-              href={hero.secondaryHref ?? "/services#team-augmentation"}
+              href={hero.secondaryHref ?? "#team-augmentation"}
               className="flex h-12 sm:h-[60px] items-center justify-center rounded-[60px] border border-primary bg-white px-[50px] text-base font-medium text-primary transition-colors hover:bg-primary-soft"
             >
               {hero.secondaryLabel ?? "Team Augmentation"}

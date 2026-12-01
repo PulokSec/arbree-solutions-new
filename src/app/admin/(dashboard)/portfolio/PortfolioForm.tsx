@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
-import { Field, TextAreaField, SubmitButton } from "@/components/admin/AdminForm";
+import { Field, TextAreaField, SelectField, SubmitButton } from "@/components/admin/AdminForm";
+import { PORTFOLIO_CATEGORIES } from "@/lib/portfolio-categories";
 import { ImageUploadField, ImageGalleryField } from "@/components/admin/ImageUploadField";
 import { SeoFieldsSection, type SeoFieldDefaults } from "@/components/admin/SeoFieldsSection";
 
@@ -16,6 +17,7 @@ export type PortfolioFormDefaults = SeoFieldDefaults & {
   duration?: string | null;
   teamSize?: string | null;
   tags?: string; // comma-joined
+  category?: string | null;
   overview?: string | null;
   caseStudyDetailJson?: string;
 };
@@ -95,6 +97,12 @@ export function PortfolioForm({
           name="teamSize"
           placeholder="e.g. 12 Person"
           defaultValue={defaults?.teamSize ?? undefined}
+        />
+        <SelectField
+          label="Category (used by the portfolio filter tabs)"
+          name="category"
+          options={[{ value: "", label: "— None —" }, ...PORTFOLIO_CATEGORIES]}
+          defaultValue={defaults?.category ?? ""}
         />
         <Field
           label="Tags"

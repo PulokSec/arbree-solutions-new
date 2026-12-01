@@ -43,7 +43,7 @@ export function TeamAugmentationHighlight({
   cards?: TeamAugCard[];
 } = {}) {
   return (
-    <section className="bg-white px-[30px] py-12 sm:py-16 lg:p-[60px]">
+    <section id="team-augmentation" className="scroll-mt-28 bg-white px-[30px] py-12 sm:py-16 lg:p-[60px]">
       <div className="mx-auto flex max-w-[1320px] flex-col items-center gap-10 lg:gap-[60px]">
         <div className="flex flex-col items-center gap-5 text-center">
           <h2 className="text-[28px] font-semibold text-ink sm:text-[48px]">

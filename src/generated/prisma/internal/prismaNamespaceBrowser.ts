@@ -161,6 +161,7 @@ export const PortfolioItemScalarFieldEnum = {
   overview: 'overview',
   caseStudyDetail: 'caseStudyDetail',
   tags: 'tags',
+  category: 'category',
   clientName: 'clientName',
   liveUrl: 'liveUrl',
   order: 'order',

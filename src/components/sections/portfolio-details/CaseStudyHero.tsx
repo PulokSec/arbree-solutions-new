@@ -1,3 +1,6 @@
+import { Fragment } from "react";
+import { ProjectCover } from "@/components/sections/portfolio/ProjectCover";
+
 export type CaseStudyMeta = {
   client: string;
   duration: string;
@@ -17,6 +20,13 @@ export function CaseStudyHero({
   tags: string[];
   image: string;
 }) {
+  // Only show the facts we actually have; a row of dashes reads as a broken page.
+  const metaItems = [
+    { label: "Client", value: meta.client },
+    { label: "Duration", value: meta.duration },
+    { label: "Team Size", value: meta.teamSize },
+  ].filter((item) => item.value && item.value.trim() !== "" && item.value !== "—");
+
   return (
     <section className="bg-white px-[30px] pb-10 pt-[140px] lg:px-[60px] lg:pb-[60px] lg:pt-[168px]">
       <div className="mx-auto flex max-w-[1320px] flex-col items-center gap-10 lg:flex-row lg:items-center lg:justify-between">
@@ -28,22 +38,19 @@ export function CaseStudyHero({
           <p className="text-sm leading-7 sm:text-base sm:leading-8 text-body">{subtitle}</p>
         </div>
 
-        <div className="flex w-full flex-col items-stretch gap-4 border-y border-ink/10 py-6 sm:flex-row sm:items-center sm:justify-between sm:gap-0">
-          <div className="flex flex-col items-start gap-2">
-            <p className="text-sm text-body">Client</p>
-            <p className="text-base font-medium text-ink">{meta.client}</p>
+        {metaItems.length > 0 && (
+          <div className="flex w-full flex-col items-stretch gap-4 border-y border-ink/10 py-6 sm:flex-row sm:items-center sm:justify-between sm:gap-0">
+            {metaItems.map((item, i) => (
+              <Fragment key={item.label}>
+                {i > 0 && <span className="h-px w-full bg-ink/10 sm:h-10 sm:w-px" aria-hidden />}
+                <div className="flex flex-col items-start gap-2">
+                  <p className="text-sm text-body">{item.label}</p>
+                  <p className="text-base font-medium text-ink">{item.value}</p>
+                </div>
+              </Fragment>
+            ))}
           </div>
-          <span className="h-px w-full bg-ink/10 sm:h-10 sm:w-px" aria-hidden />
-          <div className="flex flex-col items-start gap-2">
-            <p className="text-sm text-body">Duration</p>
-            <p className="text-base font-medium text-ink">{meta.duration}</p>
-          </div>
-          <span className="h-px w-full bg-ink/10 sm:h-10 sm:w-px" aria-hidden />
-          <div className="flex flex-col items-start gap-2">
-            <p className="text-sm text-body">Team Size</p>
-            <p className="text-base font-medium text-ink">{meta.teamSize}</p>
-          </div>
-        </div>
+        )}
 
         <div className="flex flex-wrap items-center gap-3">
           {tags.map((tag) => (
@@ -58,8 +65,7 @@ export function CaseStudyHero({
       </div>
 
       <div className="aspect-[699/456] w-full max-w-[699px] overflow-hidden rounded-[20px]">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={image} alt={title} className="size-full object-cover" />
+        <ProjectCover src={image || null} title={title} />
       </div>
       </div>
     </section>

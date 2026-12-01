@@ -71,7 +71,7 @@ const DEFAULT_ITEMS: ServiceOverviewItem[] = [
     description: "Strategic digital transformation",
     iconKey: "rocket",
     iconSrc: `${ICONS_BASE}/mvp-development.svg`,
-    href: "/contact",
+    href: "/services#mvp-development",
     accent: "navy",
   },
   {
@@ -80,7 +80,7 @@ const DEFAULT_ITEMS: ServiceOverviewItem[] = [
     description: "Skilled development teams",
     iconKey: "users",
     iconSrc: `${ICONS_BASE}/team-augmentation.svg`,
-    href: "/contact",
+    href: "/services#team-augmentation",
     accent: "amber",
   },
   {
@@ -89,7 +89,7 @@ const DEFAULT_ITEMS: ServiceOverviewItem[] = [
     description: "Strategic digital transformation",
     iconKey: "wrench",
     glyphSrc: `${ICONS_BASE}/qa-maintenance.svg`,
-    href: "/contact",
+    href: "/services#qa-maintenance",
     accent: "navy",
   },
   {
@@ -98,7 +98,7 @@ const DEFAULT_ITEMS: ServiceOverviewItem[] = [
     description: "Modern and Scalable Desktop Applications",
     iconKey: "code-2",
     glyphSrc: `${ICONS_BASE}/software-development.svg`,
-    href: "/contact",
+    href: "/services#software-development",
     accent: "amber",
   },
 ];
@@ -305,7 +305,9 @@ export function ServicesOverview({
     resolved;
 
   return (
-    <section className="relative overflow-hidden bg-[#f8f8f8] px-[30px] py-12 sm:py-16 lg:p-[60px]">
+    <section
+      id="what-we-do-best"
+      className="relative scroll-mt-28 overflow-hidden bg-[#f8f8f8] px-[30px] py-12 sm:py-16 lg:p-[60px]">
       <GearClusterSmall className="absolute left-60 top-60 hidden xl:block" />
       <GearClusterLarge className="absolute bottom-10 right-60 hidden xl:block" />
 

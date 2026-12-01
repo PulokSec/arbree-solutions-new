@@ -3,6 +3,7 @@ import type { HomePageContent } from "@/lib/page-content";
 import Link from "next/link";
 import { CheckCircle2 } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
+import { ProjectCover } from "@/components/sections/portfolio/ProjectCover";
 
 export type ServiceBlockData = {
   id: string;
@@ -75,7 +76,7 @@ export function HomeServices({
               }
             />
             <Link
-              href="/services"
+              href="/services#what-we-do-best"
               className="flex h-11 sm:h-[52px] items-center justify-center gap-1 rounded-[58px] bg-primary px-6 text-base font-medium text-white transition-opacity hover:opacity-90"
             >
               See All Services
@@ -85,12 +86,12 @@ export function HomeServices({
 
         {techSolution && (
           <Reveal>
-            <ServiceRow service={techSolution} />
+            <ServiceRow id="tech-solution" service={techSolution} />
           </Reveal>
         )}
         {teamAugmentation && (
           <Reveal>
-            <ServiceRow service={teamAugmentation} reverse />
+            <ServiceRow id="team-augmentation" service={teamAugmentation} reverse />
           </Reveal>
         )}
       </div>
@@ -98,10 +99,19 @@ export function HomeServices({
   );
 }
 
-function ServiceRow({ service, reverse }: { service: ServiceBlockData; reverse?: boolean }) {
+function ServiceRow({
+  id,
+  service,
+  reverse,
+}: {
+  id: string;
+  service: ServiceBlockData;
+  reverse?: boolean;
+}) {
   return (
     <div
-      className={`flex flex-col items-center gap-8 lg:gap-[76px] ${
+      id={id}
+      className={`scroll-mt-28 flex flex-col items-center gap-8 lg:gap-[76px] ${
         reverse ? "lg:flex-row" : "lg:flex-row-reverse"
       }`}
     >
@@ -124,18 +134,7 @@ function ServiceRow({ service, reverse }: { service: ServiceBlockData; reverse?:
       </div>
 
       <div className="aspect-[622/456] w-full max-w-[622px] shrink-0 overflow-hidden rounded-[20px] bg-primary-soft">
-        {service.coverImage ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            src={service.coverImage}
-            alt={service.title}
-            className="size-full object-cover"
-          />
-        ) : (
-          <div className="flex size-full items-center justify-center text-sm text-primary/60">
-            Add a cover image via the admin dashboard
-          </div>
-        )}
+        <ProjectCover src={service.coverImage} title={service.title} />
       </div>
     </div>
   );

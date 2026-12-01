@@ -138,7 +138,7 @@ export default async function PortfolioDetailsPage({
         }
       : null);
 
-  const overview = dbItem?.overview || staticCaseStudy?.overview || "";
+  const overview = dbItem?.overview || dbItem?.description || staticCaseStudy?.overview || "";
 
   return (
     <>
@@ -153,6 +153,9 @@ export default async function PortfolioDetailsPage({
             image={hero.image}
           />
         )}
+
+        {/* Projects without the full case-study JSON still get their written overview. */}
+        {!richDetail && overview && <CaseStudyOverview overview={overview} stats={[]} />}
 
         {richDetail && (
           <>

@@ -100,6 +100,8 @@ model PortfolioItem {
   //   process: {title, description}[] }
   caseStudyDetail Json?
   tags         String[] @default([])
+  // "ui-ux" | "website" | "mobile" | "software" — drives the portfolio filter tabs
+  category     String?
   clientName   String?
   liveUrl      String?
   order        Int      @default(0)

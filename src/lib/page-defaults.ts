@@ -80,11 +80,55 @@ const DIGITAL_CONSULTANCY: ServiceDetailData = {
   ],
 };
 
+// TODO(content): Software Development, MVP Development and QA & Maintenance reuse existing photos
+// until dedicated images are supplied.
+const SOFTWARE_DEVELOPMENT: ServiceDetailData = {
+  title: "Software Development",
+  description:
+    "From desktop applications to enterprise platforms, we design and build custom software around the way your business actually works. Our engineers own the full lifecycle, from architecture and development to deployment and support, so you get reliable products that scale with you.",
+  image: "/images/home/service-tech-solution.jpg",
+  benefits: [
+    "Custom desktop and enterprise applications",
+    "Scalable, maintainable architecture",
+    "Third-party and legacy system integration",
+    "Cloud deployment and DevOps",
+  ],
+};
+
+const MVP_DEVELOPMENT: ServiceDetailData = {
+  title: "MVP Development",
+  description:
+    "Turn an idea into a working product your users can try, fast. We help you define the smallest feature set that proves your concept, build it on a foundation that can grow, and iterate on real user feedback instead of assumptions.",
+  image: "/images/services/web-development-gallery-1.jpg",
+  benefits: [
+    "Product discovery and scope definition",
+    "Rapid prototyping and validation",
+    "Launch-ready build in weeks, not months",
+    "Architecture that scales past the MVP",
+  ],
+};
+
+const QA_MAINTENANCE: ServiceDetailData = {
+  title: "QA & Maintenance",
+  description:
+    "Quality is built in, not bolted on. Our QA engineers test your product manually and with automation at every release, and our maintenance team keeps it secure, up to date and running smoothly long after launch.",
+  image: "/images/services/web-development-gallery-2.jpg",
+  benefits: [
+    "Manual and automated testing",
+    "Performance and security testing",
+    "Bug fixing and ongoing updates",
+    "Monitoring and long-term support",
+  ],
+};
+
 export const DEFAULT_SERVICE_DETAILS: ServiceDetailData[] = [
   UI_UX_DESIGN,
   WEB_DEVELOPMENT,
   MOBILE_APP_DEVELOPMENT,
   DIGITAL_CONSULTANCY,
+  SOFTWARE_DEVELOPMENT,
+  MVP_DEVELOPMENT,
+  QA_MAINTENANCE,
 ];
 
 
@@ -102,9 +146,9 @@ export const DEFAULT_HOME = {
     subtitle:
       "<p>We provide Software Development, Resource Augmentation, QA, DevOps and Mobile Solutions that seamlessly integrate with your business and accelerate product delivery.</p>",
     primaryLabel: "Tech Solution",
-    primaryHref: "/services#tech-solution",
+    primaryHref: "#tech-solution",
     secondaryLabel: "Team Augmentation",
-    secondaryHref: "/services#team-augmentation",
+    secondaryHref: "#team-augmentation",
   },
   intro: {
     eyebrow: "We are",

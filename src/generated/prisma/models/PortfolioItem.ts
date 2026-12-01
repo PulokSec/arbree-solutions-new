@@ -46,6 +46,7 @@ export type PortfolioItemMinAggregateOutputType = {
   duration: string | null
   teamSize: string | null
   overview: string | null
+  category: string | null
   clientName: string | null
   liveUrl: string | null
   order: number | null
@@ -75,6 +76,7 @@ export type PortfolioItemMaxAggregateOutputType = {
   duration: string | null
   teamSize: string | null
   overview: string | null
+  category: string | null
   clientName: string | null
   liveUrl: string | null
   order: number | null
@@ -107,6 +109,7 @@ export type PortfolioItemCountAggregateOutputType = {
   overview: number
   caseStudyDetail: number
   tags: number
+  category: number
   clientName: number
   liveUrl: number
   order: number
@@ -146,6 +149,7 @@ export type PortfolioItemMinAggregateInputType = {
   duration?: true
   teamSize?: true
   overview?: true
+  category?: true
   clientName?: true
   liveUrl?: true
   order?: true
@@ -175,6 +179,7 @@ export type PortfolioItemMaxAggregateInputType = {
   duration?: true
   teamSize?: true
   overview?: true
+  category?: true
   clientName?: true
   liveUrl?: true
   order?: true
@@ -207,6 +212,7 @@ export type PortfolioItemCountAggregateInputType = {
   overview?: true
   caseStudyDetail?: true
   tags?: true
+  category?: true
   clientName?: true
   liveUrl?: true
   order?: true
@@ -326,6 +332,7 @@ export type PortfolioItemGroupByOutputType = {
   overview: string | null
   caseStudyDetail: runtime.JsonValue | null
   tags: string[]
+  category: string | null
   clientName: string | null
   liveUrl: string | null
   order: number
@@ -381,6 +388,7 @@ export type PortfolioItemWhereInput = {
   overview?: Prisma.StringNullableFilter<"PortfolioItem"> | string | null
   caseStudyDetail?: Prisma.JsonNullableFilter<"PortfolioItem">
   tags?: Prisma.StringNullableListFilter<"PortfolioItem">
+  category?: Prisma.StringNullableFilter<"PortfolioItem"> | string | null
   clientName?: Prisma.StringNullableFilter<"PortfolioItem"> | string | null
   liveUrl?: Prisma.StringNullableFilter<"PortfolioItem"> | string | null
   order?: Prisma.IntFilter<"PortfolioItem"> | number
@@ -413,6 +421,7 @@ export type PortfolioItemOrderByWithRelationInput = {
   overview?: Prisma.SortOrderInput | Prisma.SortOrder
   caseStudyDetail?: Prisma.SortOrderInput | Prisma.SortOrder
   tags?: Prisma.SortOrder
+  category?: Prisma.SortOrderInput | Prisma.SortOrder
   clientName?: Prisma.SortOrderInput | Prisma.SortOrder
   liveUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   order?: Prisma.SortOrder
@@ -448,6 +457,7 @@ export type PortfolioItemWhereUniqueInput = Prisma.AtLeast<{
   overview?: Prisma.StringNullableFilter<"PortfolioItem"> | string | null
   caseStudyDetail?: Prisma.JsonNullableFilter<"PortfolioItem">
   tags?: Prisma.StringNullableListFilter<"PortfolioItem">
+  category?: Prisma.StringNullableFilter<"PortfolioItem"> | string | null
   clientName?: Prisma.StringNullableFilter<"PortfolioItem"> | string | null
   liveUrl?: Prisma.StringNullableFilter<"PortfolioItem"> | string | null
   order?: Prisma.IntFilter<"PortfolioItem"> | number
@@ -480,6 +490,7 @@ export type PortfolioItemOrderByWithAggregationInput = {
   overview?: Prisma.SortOrderInput | Prisma.SortOrder
   caseStudyDetail?: Prisma.SortOrderInput | Prisma.SortOrder
   tags?: Prisma.SortOrder
+  category?: Prisma.SortOrderInput | Prisma.SortOrder
   clientName?: Prisma.SortOrderInput | Prisma.SortOrder
   liveUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   order?: Prisma.SortOrder
@@ -520,6 +531,7 @@ export type PortfolioItemScalarWhereWithAggregatesInput = {
   overview?: Prisma.StringNullableWithAggregatesFilter<"PortfolioItem"> | string | null
   caseStudyDetail?: Prisma.JsonNullableWithAggregatesFilter<"PortfolioItem">
   tags?: Prisma.StringNullableListFilter<"PortfolioItem">
+  category?: Prisma.StringNullableWithAggregatesFilter<"PortfolioItem"> | string | null
   clientName?: Prisma.StringNullableWithAggregatesFilter<"PortfolioItem"> | string | null
   liveUrl?: Prisma.StringNullableWithAggregatesFilter<"PortfolioItem"> | string | null
   order?: Prisma.IntWithAggregatesFilter<"PortfolioItem"> | number
@@ -552,6 +564,7 @@ export type PortfolioItemCreateInput = {
   overview?: string | null
   caseStudyDetail?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   tags?: Prisma.PortfolioItemCreatetagsInput | string[]
+  category?: string | null
   clientName?: string | null
   liveUrl?: string | null
   order?: number
@@ -584,6 +597,7 @@ export type PortfolioItemUncheckedCreateInput = {
   overview?: string | null
   caseStudyDetail?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   tags?: Prisma.PortfolioItemCreatetagsInput | string[]
+  category?: string | null
   clientName?: string | null
   liveUrl?: string | null
   order?: number
@@ -616,6 +630,7 @@ export type PortfolioItemUpdateInput = {
   overview?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   caseStudyDetail?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   tags?: Prisma.PortfolioItemUpdatetagsInput | string[]
+  category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   clientName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   liveUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   order?: Prisma.IntFieldUpdateOperationsInput | number
@@ -648,6 +663,7 @@ export type PortfolioItemUncheckedUpdateInput = {
   overview?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   caseStudyDetail?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   tags?: Prisma.PortfolioItemUpdatetagsInput | string[]
+  category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   clientName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   liveUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   order?: Prisma.IntFieldUpdateOperationsInput | number
@@ -680,6 +696,7 @@ export type PortfolioItemCreateManyInput = {
   overview?: string | null
   caseStudyDetail?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   tags?: Prisma.PortfolioItemCreatetagsInput | string[]
+  category?: string | null
   clientName?: string | null
   liveUrl?: string | null
   order?: number
@@ -712,6 +729,7 @@ export type PortfolioItemUpdateManyMutationInput = {
   overview?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   caseStudyDetail?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   tags?: Prisma.PortfolioItemUpdatetagsInput | string[]
+  category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   clientName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   liveUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   order?: Prisma.IntFieldUpdateOperationsInput | number
@@ -744,6 +762,7 @@ export type PortfolioItemUncheckedUpdateManyInput = {
   overview?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   caseStudyDetail?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   tags?: Prisma.PortfolioItemUpdatetagsInput | string[]
+  category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   clientName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   liveUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   order?: Prisma.IntFieldUpdateOperationsInput | number
@@ -784,6 +803,7 @@ export type PortfolioItemCountOrderByAggregateInput = {
   overview?: Prisma.SortOrder
   caseStudyDetail?: Prisma.SortOrder
   tags?: Prisma.SortOrder
+  category?: Prisma.SortOrder
   clientName?: Prisma.SortOrder
   liveUrl?: Prisma.SortOrder
   order?: Prisma.SortOrder
@@ -817,6 +837,7 @@ export type PortfolioItemMaxOrderByAggregateInput = {
   duration?: Prisma.SortOrder
   teamSize?: Prisma.SortOrder
   overview?: Prisma.SortOrder
+  category?: Prisma.SortOrder
   clientName?: Prisma.SortOrder
   liveUrl?: Prisma.SortOrder
   order?: Prisma.SortOrder
@@ -846,6 +867,7 @@ export type PortfolioItemMinOrderByAggregateInput = {
   duration?: Prisma.SortOrder
   teamSize?: Prisma.SortOrder
   overview?: Prisma.SortOrder
+  category?: Prisma.SortOrder
   clientName?: Prisma.SortOrder
   liveUrl?: Prisma.SortOrder
   order?: Prisma.SortOrder
@@ -902,6 +924,7 @@ export type PortfolioItemSelect<ExtArgs extends runtime.Types.Extensions.Interna
   overview?: boolean
   caseStudyDetail?: boolean
   tags?: boolean
+  category?: boolean
   clientName?: boolean
   liveUrl?: boolean
   order?: boolean
@@ -934,6 +957,7 @@ export type PortfolioItemSelectCreateManyAndReturn<ExtArgs extends runtime.Types
   overview?: boolean
   caseStudyDetail?: boolean
   tags?: boolean
+  category?: boolean
   clientName?: boolean
   liveUrl?: boolean
   order?: boolean
@@ -966,6 +990,7 @@ export type PortfolioItemSelectUpdateManyAndReturn<ExtArgs extends runtime.Types
   overview?: boolean
   caseStudyDetail?: boolean
   tags?: boolean
+  category?: boolean
   clientName?: boolean
   liveUrl?: boolean
   order?: boolean
@@ -998,6 +1023,7 @@ export type PortfolioItemSelectScalar = {
   overview?: boolean
   caseStudyDetail?: boolean
   tags?: boolean
+  category?: boolean
   clientName?: boolean
   liveUrl?: boolean
   order?: boolean
@@ -1015,7 +1041,7 @@ export type PortfolioItemSelectScalar = {
   updatedAt?: boolean
 }
 
-export type PortfolioItemOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "slug" | "countryCode" | "summary" | "description" | "coverImage" | "gallery" | "client" | "duration" | "teamSize" | "overview" | "caseStudyDetail" | "tags" | "clientName" | "liveUrl" | "order" | "published" | "metaTitle" | "metaDescription" | "metaKeywords" | "ogTitle" | "ogDescription" | "ogImage" | "twitterTitle" | "twitterDescription" | "twitterImage" | "createdAt" | "updatedAt", ExtArgs["result"]["portfolioItem"]>
+export type PortfolioItemOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "slug" | "countryCode" | "summary" | "description" | "coverImage" | "gallery" | "client" | "duration" | "teamSize" | "overview" | "caseStudyDetail" | "tags" | "category" | "clientName" | "liveUrl" | "order" | "published" | "metaTitle" | "metaDescription" | "metaKeywords" | "ogTitle" | "ogDescription" | "ogImage" | "twitterTitle" | "twitterDescription" | "twitterImage" | "createdAt" | "updatedAt", ExtArgs["result"]["portfolioItem"]>
 
 export type $PortfolioItemPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "PortfolioItem"
@@ -1035,6 +1061,7 @@ export type $PortfolioItemPayload<ExtArgs extends runtime.Types.Extensions.Inter
     overview: string | null
     caseStudyDetail: runtime.JsonValue | null
     tags: string[]
+    category: string | null
     clientName: string | null
     liveUrl: string | null
     order: number
@@ -1487,6 +1514,7 @@ export interface PortfolioItemFieldRefs {
   readonly overview: Prisma.FieldRef<"PortfolioItem", 'String'>
   readonly caseStudyDetail: Prisma.FieldRef<"PortfolioItem", 'Json'>
   readonly tags: Prisma.FieldRef<"PortfolioItem", 'String[]'>
+  readonly category: Prisma.FieldRef<"PortfolioItem", 'String'>
   readonly clientName: Prisma.FieldRef<"PortfolioItem", 'String'>
   readonly liveUrl: Prisma.FieldRef<"PortfolioItem", 'String'>
   readonly order: Prisma.FieldRef<"PortfolioItem", 'Int'>
